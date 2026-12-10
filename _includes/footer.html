@@ -1,8 +1,32 @@
-<div class="footer">
-    {% if true %}
-        <hr>
-        <a href="{{ site.footer_url }}">{{ site.footer_text }}</a>
-    {% else %}
-        <br>
-    {% endif %}
-</div>
+{% comment %}
+  One quote per page load, picked at random from _data/quotes.yml.
+  The first quote is written into the page so it still shows without JavaScript.
+  To try it in the header instead, move the blockquote up under the site header.
+{% endcomment %}
+{% assign q = site.data.quotes.first %}
+{% if q %}
+<blockquote class="quote" id="quote" aria-label="A quote I like">
+    <p id="quote-text">{{ q.text | escape }}</p>
+    <cite id="quote-by">{{ q.by | escape }}</cite>
+</blockquote>
+<script>
+(function () {
+  var QUOTES = {{ site.data.quotes | jsonify }};
+  var textEl = document.getElementById('quote-text');
+  var byEl = document.getElementById('quote-by');
+  if (!textEl || !byEl || !QUOTES.length) return;
+  var last = -1;
+  try { last = parseInt(sessionStorage.getItem('last-quote'), 10); } catch (e) {}
+  var i = Math.floor(Math.random() * QUOTES.length);
+  if (i === last) i = (i + 1) % QUOTES.length;
+  try { sessionStorage.setItem('last-quote', String(i)); } catch (e) {}
+  textEl.textContent = QUOTES[i].text;
+  byEl.textContent = QUOTES[i].by;
+})();
+</script>
+{% endif %}
+
+<footer class="site-foot">
+    <span>&copy; {{ site.time | date: "%Y" }} {{ site.author }}</span>
+    <span>abihassen.com</span>
+</footer>

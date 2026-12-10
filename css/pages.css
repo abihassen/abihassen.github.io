@@ -1,0 +1,85 @@
+/* Styles for everything that is not the home page: posts, the posts list,
+   tags, and the 404 page. Loaded after site.css, which holds the home page
+   design and is copied from the approved mockup. */
+
+.main { padding: 0; max-width: none; }
+
+[id] { scroll-margin-top: 1rem; }
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-top: clamp(0.5rem, 3vw, 1.5rem);
+  max-width: 40em;
+}
+h1.page-title {
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  line-height: 1.1;
+  max-width: none;
+}
+.page-subtitle {
+  font-family: var(--label);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.page-subtitle a { color: var(--muted); }
+
+/* Running text written in Markdown */
+.content > * + * { margin-top: 1rem; }
+.content h2, .content h3, .content h4 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 2rem 0 0;
+}
+.content h2 { font-size: 1.5rem; }
+.content h3 { font-size: 1.25rem; }
+.content h4 { font-size: 1.1rem; }
+.content ul, .content ol { margin-bottom: 0; padding-left: 1.3em; }
+.content li + li { margin-top: 0.25rem; }
+.content li > ul, .content li > ol { margin-top: 0.25rem; }
+.content img, .content iframe { max-width: 100%; }
+.content img { height: auto; }
+.content blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--muted);
+  font-style: italic;
+}
+.content code, .content pre {
+  font-family: var(--label);
+  font-size: 0.85em;
+  background: var(--wash);
+  border-radius: 2px;
+}
+.content code { padding: 0.05em 0.3em; }
+.content pre { padding: 0.75rem 0.95rem; overflow-x: auto; }
+.content pre code { padding: 0; background: none; }
+.content hr { border: 0; border-top: 1px solid var(--rule); margin: 1.25rem 0; }
+.content table { border-collapse: collapse; }
+.content th, .content td { border-bottom: 1px solid var(--rule); padding: 0.35rem 0.75rem 0.35rem 0; text-align: left; }
+
+/* Posts list */
+.post-card { display: flex; flex-direction: column; gap: 0.2rem; }
+.post-card .title {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  text-decoration: none;
+}
+.post-card .title:hover { color: var(--accent); }
+.post-card .details {
+  font-family: var(--label);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.post-card .details b { font-weight: 400; }
+.post-card .details a { color: var(--muted); }
+.post-card .subtitle { color: var(--muted); font-size: 1.02rem; }
+.no-post { font-style: italic; color: var(--muted); }

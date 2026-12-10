@@ -1,23 +1,17 @@
-title: Abi Hassen; Website
-author: abihassen
-subtitle: A place for public projects and general information
+title: Abi Hassen
+author: Abi Hassen
+description: "Abi Hassen is a lawyer, teacher, and researcher working at the intersection of law, technology, and social change."
 
-footer_url: "https://github.com/abihassen/abihassen.github.io"
-footer_text: "Theme by Abi Hassen 2021 ... forked from pro-panda"
-
-profile-picture: assets/profile.png
 favicon_location: assets/favicon.ico
-bio-picture: assets/abihassen.jpg
 
 permalink: /:year-:month-:day-:title/
-sass:
-    style: compressed
-    sass_dir: css
 
+# Top navigation. "link" is added to the site's home address, so "#writing"
+# opens the Writing section of the home page from any page.
 navbar:
  - name: "About"
-   link: "index"
- - name: "Posts"
-   link: "posts"
- - name: "CV"
-   link: "cv"
+   link: ""
+ - name: "Writing"
+   link: "#writing"
+ - name: "Contact"
+   link: "#contact"
