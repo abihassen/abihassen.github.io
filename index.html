@@ -49,6 +49,12 @@ home: true
   <h2 id="h-writing">Selected writing and talks</h2>
   <div class="col">
     <ol class="works">
+      {% assign pa = site.pages | where: "permalink", "/power-analysis/" | first %}
+      <li class="work">
+        <span class="year k">Essay</span>
+        <span class="title"><a href="{{ '/power-analysis/' | relative_url }}">{{ pa.title }}</a></span>
+        <span class="where">Beta draft.</span>
+      </li>
       <li class="work">
         <span class="year k">Article</span>
         <span class="title"><a href="https://jle.aals.org/home/">After the End of History in Legal Education</a></span>

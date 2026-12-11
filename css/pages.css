@@ -83,3 +83,16 @@ h1.page-title {
 .post-card .details a { color: var(--muted); }
 .post-card .subtitle { color: var(--muted); font-size: 1.02rem; }
 .no-post { font-style: italic; color: var(--muted); }
+
+/* Essay pages */
+.beta-note {
+  font-family: var(--label);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  background: var(--wash);
+  border-left: 2px solid var(--accent);
+  padding: 0.5rem 0.8rem;
+}
+.essay-figure { margin: 0.5rem 0; }
+.essay-figure img { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
