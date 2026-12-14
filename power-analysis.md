@@ -2,12 +2,12 @@
 layout: default
 # Placeholder title. Change it here and the page heading, browser tab, and the
 # Writing link on the home page all follow.
-title: "Power analysis essay (beta draft)"
+title: "Power analysis essay"
 permalink: /power-analysis/
 beta: true
 ---
 
-<p class="beta-note">Beta draft. I&rsquo;m still revising this essay, so the wording may change.</p>
+<p class="beta-note">Draft. I&rsquo;m still revising this essay, so the wording may change.</p>
 
 <figure class="essay-figure">
   <img src="{{ '/assets/power-analysis/tsi-2026.png' | relative_url }}" alt="The triangle of time, space, and information, with power (freedom) at the center">
