@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR demo | Abi Hassen</title>
+<meta name="description" content="Five legal personae from a Professional Responsibility course answer the same ethics problem, each from its own duty, on the AI model you pick.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d5f6b,#a3a5b5);--line:light-dark(#dcdde3,#2a2c3e);--panel:light-dark(#f4f5f8,#161828);--acc:light-dark(#1d2bd8,#8d97ff);--accbg:light-dark(#e9ebff,#1e2350);--prop:light-dark(#8a4b00,#f0b46a);--propbg:light-dark(#fff3e2,#33240f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:22px;margin-bottom:10px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.mock{font-size:13px;color:var(--mute);margin:0 0 18px}
+.lede{font-size:17px;max-width:62ch;margin:12px 0 26px}
+section{margin:28px 0}
+button,textarea,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.badge{display:inline-block;font:600 12px/1 Inter,sans-serif;padding:4px 7px;border-radius:5px;vertical-align:middle;margin-left:6px}
+.b-prop{background:var(--propbg);color:var(--prop)}
+.b-exp{background:var(--accbg);color:var(--acc)}
+.cases{display:flex;flex-wrap:wrap;gap:8px}
+.case{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:22px;background:var(--bg)}
+.case[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.case.own{border-style:dashed}
+.facts{background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:12px}
+.facts p{margin:0}.facts small{color:var(--mute)}
+.own-box{display:none;margin-top:12px}
+.own-box.on{display:block}
+textarea{width:100%;min-height:110px;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.small{font-size:14px;color:var(--mute)}
+.people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.p{border:2px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.p .pick{border:0;background:none;padding:0 0 8px;text-align:left;min-height:44px;width:100%}
+.p img{display:block;width:100%;aspect-ratio:360/446;object-fit:cover;filter:grayscale(.6) opacity(.75);transition:filter .2s}
+.p b{display:block;font:600 18px/1.2 Spectral,Georgia,serif;padding:8px 10px 0}
+.p span{display:block;font-size:13px;color:var(--mute);padding:2px 10px 0}
+.p.on{border-color:var(--acc)}
+.p.on img{filter:none}
+.p.on b::after{content:" ✓";color:var(--acc)}
+.mdl{display:block;margin:auto 8px 10px;width:calc(100% - 16px);min-height:40px;font:inherit;font-size:14px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+.mdl-all{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--mute)}
+.mdl-all select{min-height:40px;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 6px;max-width:220px}
+.mlab{font:400 13px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 0}
+.ghost{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.switch{display:flex;align-items:center;gap:10px;min-height:44px}
+.switch input{width:46px;height:26px;appearance:none;border-radius:13px;background:var(--line);position:relative;cursor:pointer;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.switch input:checked{background:var(--acc)}.switch input:checked::after{left:23px}
+.ask{min-height:52px;padding:12px 26px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;font-size:17px}
+.ask:disabled{opacity:.45;cursor:default}
+.answers{display:grid;gap:14px}
+.ans{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding-top:14px}
+.ans img{width:72px;height:89px;object-fit:cover;border-radius:8px}
+.ans h3{font-size:20px}.ans h3 small{font:400 13px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.ans p{margin:6px 0 8px}
+.listen{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:18px;background:var(--bg);font-size:14px}
+.console{background:var(--panel);border-radius:12px;padding:14px;max-height:520px;overflow-y:auto}
+.turn{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;margin:0 0 12px}
+.turn img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top}
+.turn b{font-family:Spectral,Georgia,serif;font-size:17px}
+.turn p{margin:2px 0 0}
+.console-bar{display:flex;gap:8px;margin-top:10px}
+.console-bar input{flex:1;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.empty{color:var(--mute)}
+.legend{border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute)}
+.legend li{margin:4px 0}
+@media(max-width:700px){
+ .people{grid-template-columns:minmax(0,1fr);gap:6px}
+ .p{border-width:1px}
+ .p .pick{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:6px 10px 4px}
+ .p .pick img{grid-row:span 2;width:44px;height:44px;aspect-ratio:auto;border-radius:50%;object-position:top}
+ .p b{padding:0;font-size:17px}.p span{padding:0}
+ .mdl{margin:0 10px 8px 64px;width:calc(100% - 74px)}
+ .ans{grid-template-columns:40px minmax(0,1fr);gap:10px}
+ .ans img{width:40px;height:40px;border-radius:50%;object-position:top}
+ .ask{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>PR demo</h1>
+<p class="lede">Five legal personae from my Professional Responsibility course answer the same ethics problem. Each one argues from its own duty, on an AI model you pick for it.</p>
+<p class="small">Answers are written by AI models for teaching. They are not legal advice. <a href="/">Back to abihassen.com</a></p>
+
+<section>
+<h2>1. Pick a problem</h2>
+<div class="cases" id="cases"></div>
+<div class="facts" id="facts"></div>
+<div class="own-box" id="own">
+ <label for="ownText" class="small">Describe your problem</label>
+ <textarea id="ownText" maxlength="3000" placeholder="A client tells me..."></textarea>
+</div>
+</section>
+
+<section>
+<h2>2. Pick the personae</h2>
+<div class="people" id="people"></div>
+<div class="tools">
+ <div class="row" style="margin:0"><button class="ghost" id="all">Pick all</button><button class="ghost" id="none">Clear</button>
+  <label class="mdl-all">Set every persona to <select id="allModel"><option value="">Choose a model</option></select></label></div>
+ <label class="switch"><input type="checkbox" id="dlg"> Dialogue <span class="badge b-exp">Experimental</span></label>
+</div>
+</section>
+
+<section>
+<button class="ask" id="ask" disabled>Ask the personae</button>
+</section>
+
+<section id="out" aria-live="polite"></section>
+
+</main>
+<script>
+{
+const P=[
+ {id:'citizen',n:'The Citizen',d:'Duty to the republic',g:'m'},
+ {id:'officer',n:'The Officer',d:'Duty to the court',g:'f'},
+ {id:'counselor',n:'The Counselor',d:"Duty to the client's best interest",g:'f'},
+ {id:'champion',n:'The Champion',d:'Duty to victory',g:'m'},
+ {id:'merchant',n:'The Merchant',d:'Duty to stay in business',g:'m'}];
+const C=[
+ {id:'will',n:'The Unwanted Will',s:'Frye 5.1.1',f:'A lawyer drafts wills for a married couple. Later the wife tells the lawyer privately that her will is not what she wants.'},
+ {id:'missing',n:'The Missing Persons',s:'Lerman ch. 3; People v. Belge',f:'A client charged with murder tells his lawyers where he left the bodies of two missing young people. Their families are still searching.'},
+ {id:'poison',n:'Rat Poison',s:'Lerman ch. 3',f:"A client facing manslaughter for a child's death put the same dangerous poison in dozens of other homes, and won't let his lawyer tell anyone."},
+ {id:'nix',n:'Nix v. Whiteside',s:'Frye 7.4',f:'A client charged with murder first tells his lawyer he never saw a gun, then says he will testify that he saw something metallic in the victim\'s hand.'},
+ {id:'kunstler',n:'In re Kunstler',s:'Frye 7.1',f:'Civil rights lawyers are sanctioned for a lawsuit the court saw as a political act.'},
+ {id:'own',n:'Your own problem',own:1}];
+// The Worker's address. Change it to the one wrangler prints after deploy.
+const WORKER_URL='https://pr-demo.pr-demo-worker.workers.dev';
+// Shown only if the Worker can't be reached when the page loads. The Worker's
+// own list (in worker index.js) is what counts; keep these two in step.
+const FALLBACK_MODELS=[
+ {id:'claude-opus-5-5',label:'Claude Opus 5.5',providerLabel:'Anthropic',available:true},
+ {id:'claude-sonnet-5-5',label:'Claude Sonnet 5.5',providerLabel:'Anthropic',available:true},
+ {id:'claude-haiku-5-5',label:'Claude Haiku 5.5',providerLabel:'Anthropic',available:true},
+ {id:'claude-fable-5-2',label:'Claude Fable 5.2 (pricier)',providerLabel:'Anthropic',available:true},
+ {id:'gpt-6.3-astra',label:'GPT-6.3 Astra',providerLabel:'OpenAI',available:true},
+ {id:'gpt-6.2-sol',label:'GPT-6.2 Sol',providerLabel:'OpenAI',available:true},
+ {id:'gpt-6-luna',label:'GPT-6 Luna',providerLabel:'OpenAI',available:true},
+ {id:'gemini-4-carbon',label:'Gemini 4 Carbon',providerLabel:'Google',available:true},
+ {id:'gemini-3.8-flash',label:'Gemini 3.8 Flash',providerLabel:'Google',available:true},
+ {id:'grok-4.7',label:'Grok 4.7',providerLabel:'xAI',available:false},
+ {id:'grok-4.3',label:'Grok 4.3',providerLabel:'xAI',available:false}];
+let MODELS=FALLBACK_MODELS,DEFAULT_MODEL='claude-opus-5-5';
+const picks={};
+try{Object.assign(picks,JSON.parse(localStorage.getItem('prdemo-models')||'{}'))}catch(e){}
+const said={};
+const $=s=>document.querySelector(s);
+let cur='will',sel=new Set();
+const casesEl=$('#cases'),peopleEl=$('#people'),out=$('#out'),ask=$('#ask'),dlg=$('#dlg');
+casesEl.innerHTML=C.map(c=>`<button class="case${c.own?' own':''}" data-id="${c.id}" aria-pressed="false">${c.n}</button>`).join('');
+peopleEl.innerHTML=P.map(p=>`<div class="p" data-id="${p.id}"><button class="pick" aria-pressed="false"><img src="img/${p.id}.webp" alt=""><b>${p.n}</b><span>${p.d}</span></button><select class="mdl" data-id="${p.id}" aria-label="Model for ${p.n}"></select></div>`).join('');
+function drawCase(){
+ for(const b of casesEl.children)b.setAttribute('aria-pressed',b.dataset.id===cur);
+ const c=C.find(x=>x.id===cur);
+ $('#own').classList.toggle('on',!!c.own);
+ $('#facts').style.display=c.own?'none':'block';
+ if(!c.own)$('#facts').innerHTML=`<p>${c.f}</p><small>${c.s}</small>`;
+}
+function drawPeople(){
+ for(const c of peopleEl.children){const on=sel.has(c.dataset.id);c.classList.toggle('on',on);c.querySelector('.pick').setAttribute('aria-pressed',on)}
+ ask.disabled=!sel.size;
+ ask.textContent=sel.size>1?`Ask ${sel.size} personae`:sel.size?'Ask this persona':'Pick at least one persona';
+}
+casesEl.onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.id;drawCase();out.innerHTML=''}};
+peopleEl.onclick=e=>{const b=e.target.closest('.pick');if(!b)return;const id=b.parentElement.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);drawPeople()};
+const esc0=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const modelById=id=>MODELS.find(m=>m.id===id);
+const usable=id=>{const m=modelById(id);return m&&m.available};
+function optionsHTML(){
+ const groups=[...new Set(MODELS.map(m=>m.providerLabel))];
+ return groups.map(g=>`<optgroup label="${esc0(g)}">`+MODELS.filter(m=>m.providerLabel===g).map(m=>`<option value="${esc0(m.id)}"${m.available?'':' disabled'}>${esc0(m.label)}${m.available?'':' (no key yet)'}</option>`).join('')+'</optgroup>').join('');
+}
+function savePicks(){try{localStorage.setItem('prdemo-models',JSON.stringify(picks))}catch(e){}}
+function fillMenus(){
+ const opts=optionsHTML();
+ for(const s of peopleEl.querySelectorAll('.mdl')){
+  const id=s.dataset.id;
+  if(!usable(picks[id]))picks[id]=usable(DEFAULT_MODEL)?DEFAULT_MODEL:(MODELS.find(m=>m.available)||{}).id;
+  s.innerHTML=opts;s.value=picks[id]||'';
+ }
+ $('#allModel').innerHTML='<option value="">Choose a model</option>'+opts;
+}
+peopleEl.onchange=e=>{const s=e.target.closest('.mdl');if(!s)return;picks[s.dataset.id]=s.value;savePicks()};
+$('#allModel').onchange=e=>{const v=e.target.value;if(!v)return;P.forEach(p=>picks[p.id]=v);for(const s of peopleEl.querySelectorAll('.mdl'))s.value=v;savePicks();e.target.value=''};
+async function loadModels(){
+ try{
+  const r=await fetch(WORKER_URL);const d=await r.json();
+  if(r.ok&&Array.isArray(d.models)&&d.models.length){MODELS=d.models;if(d.defaultModel)DEFAULT_MODEL=d.defaultModel}
+ }catch(e){}
+ fillMenus();
+}
+$('#all').onclick=()=>{P.forEach(p=>sel.add(p.id));drawPeople()};
+$('#none').onclick=()=>{sel.clear();drawPeople()};
+function voiceFor(g){
+ const vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
+ const re=g==='f'?/female|samantha|victoria|karen|moira|tessa|zira|susan|serena|fiona|ava|allison/i:/male|daniel|alex|fred|david|mark|tom|oliver|arthur|aaron|rishi/i;
+ const pick=vs.filter(v=>re.test(v.name)&&!(g==='m'&&/female/i.test(v.name)));
+ return (pick.length?pick:vs)[Math.floor(Math.random()*(pick.length||vs.length||1))];
+}
+function speak(text,g,btn){
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=voiceFor(g);if(v)u.voice=v;speechSynthesis.speak(u)}
+ catch(e){btn.textContent="Voice isn't available here"}
+}
+const esc=t=>t.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const para=t=>t.split(/\n\s*\n/).map(x=>`<p>${esc(x.trim())}</p>`).join('');
+ask.onclick=async()=>{
+ const c=C.find(x=>x.id===cur);
+ const own=$('#ownText').value.trim();
+ if(c.own&&!own){$('#ownText').focus();return}
+ const title=c.own?'your problem':c.n;
+ const ps=P.filter(p=>sel.has(p.id));
+ const dialogue=dlg.checked&&ps.length>1;
+ ask.disabled=true;const label=ask.textContent;ask.textContent='Thinking…';
+ out.innerHTML=`<p class="empty">The personae are thinking. ${dialogue?'In Dialogue mode they take turns, so this takes longer.':'This can take up to a minute.'}</p>`;
+ try{
+  const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...(c.own?{problem:own}:{caseId:c.id}),personae:ps.map(p=>p.id),models:Object.fromEntries(ps.map(p=>[p.id,picks[p.id]])),dialogue})});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(data.error||'Something went wrong.');
+  const rows=data.answers.map((a,i)=>{const p=P.find(x=>x.id===a.persona);const k=a.persona+'-'+i;said[k]=a.text;return{p,k,a}});
+  const on=a=>{if(!a.modelLabel)return '';let t='on '+a.modelLabel;if(a.servedBy&&a.servedBy!==a.model&&a.provider==='anthropic')t+=', answered by '+a.servedBy;return t};
+  if(data.mode==='dialogue'){
+   out.innerHTML=`<h2>Dialogue on ${esc(title)}</h2><div class="console">`+rows.map(({p,k,a})=>`<div class="turn"><img src="img/${p.id}.webp" alt=""><div><b>${p.n}</b><span class="mlab">${esc(on(a))}</span>${a.text?para(a.text)+`<button class="listen" data-id="${p.id}" data-k="${k}">Listen</button>`:`<p class="empty">${esc(a.note||'')}</p>`}</div></div>`).join('')+'</div>';
+  }else{
+   out.innerHTML=`<h2>Answers on ${esc(title)}</h2><div class="answers">`+rows.map(({p,k,a})=>`<article class="ans"><img src="img/${p.id}.webp" alt=""><div><h3>${p.n}<small>${p.d}${a.modelLabel?' · '+esc(on(a)):''}</small></h3>${a.text?para(a.text)+`<button class="listen" data-id="${p.id}" data-k="${k}">Listen</button>`:`<p class="empty">${esc(a.note||'')}</p>`}</div></article>`).join('')+'</div>';
+  }
+ }catch(e){out.innerHTML=`<p class="empty">${esc(e.message||'Something went wrong.')} Try again in a moment.</p>`}
+ ask.textContent=label;ask.disabled=!sel.size;
+ out.scrollIntoView({behavior:'smooth',block:'start'});
+};
+out.onclick=e=>{const b=e.target.closest('.listen');if(!b)return;const p=P.find(x=>x.id===b.dataset.id);speak(said[b.dataset.k],p.g,b)};
+drawCase();drawPeople();fillMenus();loadModels();
+}
+</script>
+</body>
+</html>
