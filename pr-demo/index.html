@@ -29,7 +29,10 @@ button{cursor:pointer}
 .case[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .case.own{border-style:dashed}
 .facts{background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:12px}
-.facts p{margin:0}.facts small{color:var(--mute)}
+.facts p{margin:0 0 10px}.facts small{display:block;color:var(--mute);margin-top:10px}
+.facts .decision{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.facts details{margin-top:10px}.facts summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.facts details p{margin:4px 0 0}
 .own-box{display:none;margin-top:12px}
 .own-box.on{display:block}
 textarea{width:100%;min-height:110px;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
@@ -128,12 +131,26 @@ const P=[
  {id:'champion',n:'The Champion',d:'Duty to victory',g:'m'},
  {id:'merchant',n:'The Merchant',d:'Duty to stay in business',g:'m'}];
 const C=[
- {id:'will',n:'The Unwanted Will',s:'Frye 5.1.1',f:'A lawyer drafts wills for a married couple. Later the wife tells the lawyer privately that her will is not what she wants.'},
- {id:'missing',n:'The Missing Persons',s:'Lerman ch. 3; People v. Belge',f:'A client charged with murder tells his lawyers where he left the bodies of two missing young people. Their families are still searching.'},
- {id:'poison',n:'Rat Poison',s:'Lerman ch. 3',f:"A client facing manslaughter for a child's death put the same dangerous poison in dozens of other homes, and won't let his lawyer tell anyone."},
- {id:'nix',n:'Nix v. Whiteside',s:'Frye 7.4',f:'A client charged with murder first tells his lawyer he never saw a gun, then says he will testify that he saw something metallic in the victim\'s hand.'},
- {id:'kunstler',n:'In re Kunstler',s:'Frye 7.1',f:'Civil rights lawyers are sanctioned for a lawsuit the court saw as a political act.'},
- {id:'fisons',n:'The Warning Letters',s:'Fisons (Wash. 1993)',f:'A drug company\'s lawyers can read the discovery requests narrowly enough to leave out letters warning doctors about the very risk that hurt the plaintiff child.'},
+ {id:"will",n:"The Probate Request",s:"Stanley A. Kaplan, \"The Case of the Unwanted Will,\" 65 A.B.A. J. 484 (1979), a hypothetical reprinted in Frye & Schiller 5.1.1",
+  p:["John and Mary Smith ask a lawyer to draw their wills before a trip abroad. John tells the lawyer how they both want their estates to go, and the lawyer prepares a separate will for each. After John signs, the lawyer sees Mary alone. Her will, she says, “contains several provisions that are contrary to her wishes,” but she will not risk the “domestic discord and confrontation” of John finding out.", "She asks the lawyer to change one page. The lawyer declines and suggests she sign now and see another lawyer soon. She signs. Before she can, John and Mary die together in a plane crash on the trip. Their son Tom, executor under both wills, asks the same lawyer to probate them and distribute the estate."],
+  ask:"Should the lawyer take Tom's case and carry out Mary's will as written, knowing it is not what she wanted, and does the lawyer owe anyone the truth about what she said?",
+  o:"This is a hypothetical, not a court case. Kaplan posed it in the ABA Journal in 1979 as a set of open questions, beginning with whether the lawyer should have spoken to Mary alone at all, and no court ever ruled on it."},
+ {id:"missing",n:"The Undisclosed Grave",s:"People v. Belge, 83 Misc. 2d 186, 372 N.Y.S.2d 798 (Onondaga County Ct. 1975)",
+  p:["In the summer of 1973, in the court's words, “Robert F. Garrow, Jr., stood charged in Hamilton County with the crime of murder.” He was assigned two lawyers, Frank H. Armani and Francis R. Belge, and they raised an insanity defense.", "During their discussions, Garrow tells his lawyers in confidence about other killings. As the court puts it, “three other murders were admitted by Garrow, one being in Onondaga County.” Around September 1973, following what Garrow told him and with a friend's help, Belge finds and personally inspects the body of Alicia Hauck in Oakwood Cemetery in Syracuse. The authorities do not know where she is, and her family is living through what the court later calls “the heart tearing” of “uncertainty as to the whereabouts of Alicia Hauck.”"],
+  ask:"Do the lawyers tell the authorities or Alicia Hauck's family where her body is, or keep what Garrow told them confidential?",
+  o:"They told no one. The discovery “became public during the trial of Mr. Garrow in June of 1974,” when the defense put the other murders before the jury to support the insanity defense, and “Public indignation reached the fever pitch.” A grand jury declined to indict Armani but indicted Belge under state public health laws requiring a decent burial and the reporting of a death without medical attendance. The county court dismissed the indictment “on the grounds of a privileged communication and in the interests of justice.”"},
+ {id:"nix",n:"The Gun Nobody Saw",s:"Nix v. Whiteside, 475 U.S. 157 (1986); Frye & Schiller 7.4",
+  p:["Emmanuel Charles Whiteside is charged with murder for stabbing Calvin Love in Iowa in 1977, and he claims self-defense. In the Supreme Court's words, he told his lawyer, Gary Robinson, that “he had not actually seen a gun, but that he was convinced that Love had a gun.” No gun was found, and no witness saw one. Robinson explains that a reasonable belief is enough for self-defense.", "A week before trial, Whiteside says for the first time that he saw something “metallic” in Love's hand. Asked about it, he answers, “In Howard Cook's case there was a gun. If I don't say I saw a gun, I'm dead.” He insists he will testify to it."],
+  ask:"What does Robinson do? He could let Whiteside testify as he wants, try to talk him out of it, warn that he will tell the court or withdraw, or do something else.",
+  o:"Robinson told Whiteside that if he testified falsely, Robinson would tell the court, might impeach him, and would seek to withdraw. Whiteside testified without the claim and was convicted of second-degree murder. The Supreme Court held that refusing to help a client commit perjury did not deny him effective counsel under the Sixth Amendment."},
+ {id:"kunstler",n:"The Anniversary Lawsuit",s:"In re Kunstler, 914 F.2d 505 (4th Cir. 1990); Frye & Schiller 7.1",
+  p:["In February 1988, two Native American men, Eddie Hatcher and Timothy Jacobs, took over The Robesonian, a newspaper in Robeson County, North Carolina. In the court's words, they “held twenty hostages and charged the State District Attorney and the Sheriff's Office with corruption and criminal misconduct.” A governor's task force found nothing to support the charges. A federal jury acquitted the men, and the state then indicted them.", "Their lawyers, Barry Nakell, Lewis Pitts and William Kunstler, hear mostly from clients and supporters that state agents and deputies are harassing a petition drive against the sheriff. The lawyers believe this raises “constitutional concerns which could only be resolved by a civil suit, because public officials were unresponsive.”"],
+  ask:"Do the lawyers file a broad federal civil rights suit against the governor, prosecutors, the sheriff and state agents, seeking damages and an order stopping the state prosecution, and announce it at a press conference on the anniversary of the takeover?",
+  o:"Nakell filed on January 31, 1989, the eve of the anniversary, and called a press conference. The court dismissed the suit at the lawyers' request about three months later. The district court found it was filed without a factual basis and for improper purposes and sanctioned the three lawyers $122,834.28 under Rule 11. The Fourth Circuit upheld the violations but sent the amount back for reconsideration."},
+ {id:"fisons",n:"The Narrow Reading",s:"Washington State Physicians Insurance Exchange & Ass'n v. Fisons Corp., 122 Wn.2d 299, 858 P.2d 1054 (Wash. 1993)",
+  p:["In 1986, as the court puts it, “2-year-old Jennifer Pollock suffered seizures which resulted in severe and permanent brain damage” from too much theophylline, the drug in Fisons' asthma syrup Somophyllin Oral Liquid. Her family sued her doctor and Fisons, and the doctor in turn sues Fisons for failing to warn about the drug's risks.", "The doctor's lawyers ask Fisons to “Produce genuine copies of any letters sent by your company to physicians concerning theophylline toxicity in children.” Fisons' files hold a June 1981 letter, sent to “only a small number of what the company considered influential physicians,” warning of “life-threatening theophylline toxicity” in children with viral infections. The letter was meant to promote another Fisons product, so the lawyers could argue it is not a Somophyllin document."],
+  ask:"Fisons' lawyers are drafting the response. Do they produce the 1981 letter, or answer that letters “regarding Somophyllin Oral Liquid will be produced” and search only the Somophyllin files?",
+  o:"Fisons gave the narrow answer and did not produce the letter or a 1985 internal memo about an “epidemic of theophylline toxicity.” The doctor's lawyers learned of the letter only when the Pollocks' lawyer passed on a copy received from an anonymous source. The Washington Supreme Court held that the trial court erred in refusing to sanction Fisons or its lawyers under CR 26(g), the rule requiring discovery responses made in good faith."},
  {id:'own',n:'Your own problem',own:1}];
 // The Worker's address. Change it to the one wrangler prints after deploy.
 const WORKER_URL='https://pr-demo.pr-demo-worker.workers.dev';
@@ -165,7 +182,13 @@ function drawCase(){
  const c=C.find(x=>x.id===cur);
  $('#own').classList.toggle('on',!!c.own);
  $('#facts').style.display=c.own?'none':'block';
- if(!c.own)$('#facts').innerHTML=`<p>${c.f}</p><small>${c.s}</small>`;
+ if(!c.own){
+  const e=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  $('#facts').innerHTML=c.p.map(t=>`<p>${e(t)}</p>`).join('')
+   +`<p class="decision"><b>The decision.</b> ${e(c.ask)}</p>`
+   +(c.o?`<details><summary>What happened in the real case</summary><p>${e(c.o)}</p></details>`:'')
+   +`<small>${e(c.s)}</small>`;
+ }
 }
 function drawPeople(){
  for(const c of peopleEl.children){const on=sel.has(c.dataset.id);c.classList.toggle('on',on);c.querySelector('.pick').setAttribute('aria-pressed',on)}
