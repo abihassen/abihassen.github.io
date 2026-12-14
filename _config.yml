@@ -15,5 +15,5 @@ navbar:
    link: "#writing"
  - name: "Contact"
    link: "#contact"
- - name: "Professional Responsibility demo"
+ - name: "Lab"
    link: "pr-demo/"
