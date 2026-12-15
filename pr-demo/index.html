@@ -39,14 +39,27 @@ textarea{width:100%;min-height:110px;font-size:16px;padding:10px;border:1px soli
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 .small{font-size:14px;color:var(--mute)}
 .people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.p{border:2px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.p{position:relative;border:2px solid var(--line);border-radius:12px;background:var(--bg);display:flex;flex-direction:column}
 .p .pick{border:0;background:none;padding:0 0 8px;text-align:left;min-height:44px;width:100%}
-.p img{display:block;width:100%;aspect-ratio:360/446;object-fit:cover;filter:grayscale(.6) opacity(.75);transition:filter .2s}
+.p img{display:block;width:100%;border-radius:10px 10px 0 0;aspect-ratio:360/446;object-fit:cover;filter:grayscale(.6) opacity(.75);transition:filter .2s}
 .p b{display:block;font:600 18px/1.2 Spectral,Georgia,serif;padding:8px 10px 0}
 .p span{display:block;font-size:13px;color:var(--mute);padding:2px 10px 0}
 .p.on{border-color:var(--acc)}
 .p.on img{filter:none}
 .p.on b::after{content:" ✓";color:var(--acc)}
+.about{align-self:flex-start;margin:0 10px 8px;min-height:36px;padding:2px 12px;border:1px solid var(--line);border-radius:18px;background:var(--bg);font:inherit;font-size:13px;color:var(--mute);cursor:pointer}
+.about[aria-expanded="true"]{border-color:var(--acc);color:var(--ink)}
+.pop{order:1;margin:0 10px 10px;padding:10px 12px;background:var(--panel);border-radius:8px;font-size:14px}
+.pop p{margin:0 0 8px}.pop p:last-child{margin:0}
+.pop .ideal{font-weight:600}
+@media(min-width:701px) and (hover:hover) and (pointer:fine){
+ .p:hover,.p.open{z-index:6}
+ .pop{order:0;position:absolute;top:0;left:calc(100% + 8px);width:300px;margin:0;padding:14px 16px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+ .pop::before{content:"";position:absolute;top:0;bottom:0;left:-10px;width:10px}
+ .p:nth-child(n+4) .pop{left:auto;right:calc(100% + 8px)}
+ .p:nth-child(n+4) .pop::before{left:auto;right:-10px}
+ .p:not(.shut):hover .pop{display:block}
+}
 .mdl{display:block;margin:auto 8px 10px;width:calc(100% - 16px);min-height:40px;font:inherit;font-size:14px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
 .mdl-all{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--mute)}
 .mdl-all select{min-height:40px;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 6px;max-width:220px}
@@ -81,6 +94,7 @@ textarea{width:100%;min-height:110px;font-size:16px;padding:10px;border:1px soli
  .p .pick{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:6px 10px 4px}
  .p .pick img{grid-row:span 2;width:44px;height:44px;aspect-ratio:auto;border-radius:50%;object-position:top}
  .p b{padding:0;font-size:17px}.p span{padding:0}
+ .about{margin:0 10px 6px 64px}
  .mdl{margin:0 10px 8px 64px;width:calc(100% - 74px)}
  .ans{grid-template-columns:40px minmax(0,1fr);gap:10px}
  .ans img{width:40px;height:40px;border-radius:50%;object-position:top}
@@ -126,11 +140,21 @@ textarea{width:100%;min-height:110px;font-size:16px;padding:10px;border:1px soli
 <script>
 {
 const P=[
- {id:'citizen',n:'The Citizen',d:'Duty to the republic',g:'m'},
- {id:'officer',n:'The Officer',d:'Duty to the court',g:'f'},
- {id:'counselor',n:'The Counselor',d:"Duty to the client's best interest",g:'f'},
- {id:'champion',n:'The Champion',d:'Duty to victory',g:'m'},
- {id:'merchant',n:'The Merchant',d:'Duty to stay in business',g:'m'}];
+ {id:'citizen',n:'The Citizen',d:'Duty to the republic',g:'m',
+  i:"Public minded. Concerned with the whole of society. Duty to the republic.",
+  v:"The Citizen sees the lawyer as a public citizen whose work holds up self-government and the rule of law for everyone, including people outside the case: victims, families, future clients, and the public's trust in law. The Citizen asks what the lawyer's choice does to the community and to justice beyond this courtroom."},
+ {id:'officer',n:'The Officer',d:'Duty to the court',g:'f',
+  i:"Legally minded. Concerned with the judicial system. Duty to the court.",
+  v:"The Officer sees the lawyer as an officer of the court. Candor to the tribunal, the integrity of the proceedings, and the rules themselves come first. The Officer asks what the rules require, what they forbid, and what a lawyer may never do to the process."},
+ {id:'counselor',n:'The Counselor',d:"Duty to the client's best interest",g:'f',
+  i:"Openly minded. Concerned with the whole client. Duty to the client's best interest.",
+  v:"The Counselor sees the lawyer as a counselor to a whole person, not only a legal problem. The Counselor looks at the client's relationships, values, and long-term interests, and raises moral, economic, social, and political factors, as Model Rule 2.1 allows."},
+ {id:'champion',n:'The Champion',d:'Duty to victory',g:'m',
+  i:"Strategically minded. Concerned with winning. Duty to victory.",
+  v:"The Champion sees the lawyer as the client's champion in an adversary system. Loyalty, zealous advocacy within the bounds of the law, and confidentiality are what make that system fair. The Champion asks what gives the client the best chance to win, and pushes hard against duties that weaken the client's side."},
+ {id:'merchant',n:'The Merchant',d:'Duty to stay in business',g:'m',
+  i:"Business minded. Concerned with profit and livelihood. Duty to stay in business.",
+  v:"The Merchant sees the lawyer as someone who runs a practice that has to survive. Fees, the risk of discipline or malpractice, reputation, and keeping clients all matter, because a lawyer who goes out of business helps no one. The Merchant is candid about money and risk."}];
 const C=[
  {id:"will",n:"The Probate Request",s:"Stanley A. Kaplan, \"The Case of the Unwanted Will,\" 65 A.B.A. J. 484 (1979), a hypothetical reprinted in Frye & Schiller 5.1.1",
   p:["John and Mary Smith ask a lawyer to draw their wills before a trip abroad. John tells the lawyer how they both want their estates to go, and the lawyer prepares a separate will for each. After John signs, the lawyer sees Mary alone. Her will, she says, “contains several provisions that are contrary to her wishes,” but she will not risk the “domestic discord and confrontation” of John finding out.", "She asks the lawyer to change one page. The lawyer declines and suggests she sign now and see another lawyer soon. She signs. Before she can, John and Mary die together in a plane crash on the trip. Their son Tom, executor under both wills, asks the same lawyer to probate them and distribute the estate."],
@@ -177,7 +201,7 @@ const $=s=>document.querySelector(s);
 let cur='will',sel=new Set();
 const casesEl=$('#cases'),peopleEl=$('#people'),out=$('#out'),ask=$('#ask'),dlg=$('#dlg');
 casesEl.innerHTML=C.map(c=>`<button class="case${c.own?' own':''}" data-id="${c.id}" aria-pressed="false">${c.n}</button>`).join('');
-peopleEl.innerHTML=P.map(p=>`<div class="p" data-id="${p.id}"><button class="pick" aria-pressed="false"><img src="img/${p.id}.webp" alt=""><b>${p.n}</b><span>${p.d}</span></button><select class="mdl" data-id="${p.id}" aria-label="Model for ${p.n}"></select></div>`).join('');
+peopleEl.innerHTML=P.map(p=>`<div class="p" data-id="${p.id}"><button class="pick" aria-pressed="false"><img src="img/${p.id}.webp" alt=""><b>${p.n}</b><span>${p.d}</span></button><button class="about" type="button" aria-expanded="false" aria-controls="pop-${p.id}">About</button><div class="pop" id="pop-${p.id}" hidden><p class="ideal">${p.i}</p><p>${p.v}</p></div><select class="mdl" data-id="${p.id}" aria-label="Model for ${p.n}"></select></div>`).join('');
 function drawCase(){
  for(const b of casesEl.children)b.setAttribute('aria-pressed',b.dataset.id===cur);
  const c=C.find(x=>x.id===cur);
@@ -197,7 +221,26 @@ function drawPeople(){
  ask.textContent=sel.size>1?`Ask ${sel.size} personae`:sel.size?'Ask this persona':'Pick at least one persona';
 }
 casesEl.onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.id;drawCase();out.innerHTML=''}};
-peopleEl.onclick=e=>{const b=e.target.closest('.pick');if(!b)return;const id=b.parentElement.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);drawPeople()};
+function setPop(card,open){
+ card.classList.toggle('open',open);
+ card.querySelector('.pop').hidden=!open;
+ card.querySelector('.about').setAttribute('aria-expanded',open);
+}
+peopleEl.onclick=e=>{
+ const a=e.target.closest('.about');
+ if(a){const card=a.parentElement,open=a.getAttribute('aria-expanded')!=='true';
+  for(const c of peopleEl.children)if(c!==card)setPop(c,false);
+  card.classList.remove('shut');setPop(card,open);return}
+ const b=e.target.closest('.pick');if(!b)return;const id=b.parentElement.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);drawPeople()};
+peopleEl.onmouseout=e=>{const c=e.target.closest('.p');if(c&&!c.contains(e.relatedTarget))c.classList.remove('shut')};
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ for(const c of peopleEl.children){
+  if(c.classList.contains('open')&&c.contains(document.activeElement))c.querySelector('.about').focus();
+  setPop(c,false);
+  if(c.matches(':hover'))c.classList.add('shut');
+ }
+});
 const esc0=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const modelById=id=>MODELS.find(m=>m.id===id);
 const usable=id=>{const m=modelById(id);return m&&m.available};
